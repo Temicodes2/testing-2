@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: #1a1a2e;
+    color: #e94560;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 90vw;
+    height: 80vh;
+    background-color: #16213e;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    background: #1a1a2e;
+    transition: opacity 0.3s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background-color: #e94560;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #ff4d6d;
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+#game-ui {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.stat-item {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0f3460;
+    background: #e94560;
+    padding: 5px 20px;
+    border-radius: 20px;
+    color: #fff;
+}
+
+#target-area {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    cursor: crosshair;
+}
+
+.target {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e94560 30%, #fff 31%, #fff 60%, #e94560 61%);
+    border: 2px solid #fff;
+    cursor: pointer;
+    animation: spawn 0.2s ease-out;
+}
+
+@keyframes spawn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.stat-box {
+    background: #0f3460;
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 150px;
+    text-align: center;
+    font-size: 1.2rem;
+    border: 1px solid #e94560;
+}
+
+select {
+    padding: 10px;
+    background: #0f3460;
+    color: white;
+    border: 1px solid #e94560;
+    border-radius: 4px;
+    margin-left: 10px;
+}
